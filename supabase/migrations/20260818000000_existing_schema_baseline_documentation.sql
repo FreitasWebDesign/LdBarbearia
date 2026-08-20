@@ -1,0 +1,156 @@
+-- =============================================================================
+-- LD Barbearia — baseline documental do schema existente
+-- =============================================================================
+--
+-- IMPORTANTE
+-- - Este arquivo e' intencionalmente composto SOMENTE por comentarios.
+-- - Ele NAO cria, altera, remove, habilita ou desabilita nenhum objeto.
+-- - NAO deve ser usado para recriar o banco de producao.
+-- - O schema abaixo documenta o estado confirmado do projeto Supabase
+--   hlpokkslirkoprlbzpfn em 2026-08-18.
+-- - Alteracoes futuras devem ser feitas apenas em migrations incrementais,
+--   preservando tabelas e dados existentes.
+--
+-- Todas as definicoes a seguir foram fornecidas como estado atual do banco.
+-- =============================================================================
+
+-- TABELA: public.barbers
+--
+-- Colunas:
+--   id          uuid primary key
+--   name        text
+--   active      boolean
+--   timezone    text
+--   created_at  timestamptz
+--   updated_at  timestamptz
+--
+-- Uso:
+--   Representa os barbeiros. A aplicacao atual considera um unico barbeiro
+--   ativo, mas a chave e as referencias permitem expansao futura.
+
+-- TABELA: public.services
+--
+-- Colunas:
+--   id                uuid primary key
+--   name              text
+--   description       text nullable
+--   price_cents       integer
+--   duration_minutes  integer
+--   buffer_minutes    integer
+--   active            boolean
+--   display_order     integer
+--   created_at        timestamptz
+--   updated_at        timestamptz
+--
+-- Regras conhecidas:
+--   - Servicos ativos possuem leitura publica, sujeita a RLS.
+
+-- TABELA: public.business_hours
+--
+-- Colunas:
+--   id             uuid primary key
+--   barber_id      uuid foreign key -> public.barbers(id)
+--   weekday        smallint
+--   open_time      time
+--   close_time     time
+--   display_order  integer
+--
+-- Uso:
+--   Define os periodos de funcionamento por dia da semana para um barbeiro.
+
+-- TABELA: public.schedule_blocks
+--
+-- Colunas:
+--   id          uuid primary key
+--   barber_id   uuid foreign key -> public.barbers(id)
+--   starts_at   timestamptz
+--   ends_at     timestamptz
+--   reason      text nullable
+--   created_at  timestamptz
+--
+-- Regras conhecidas:
+--   - Possui protecao contra sobreposicao de blocos de horario.
+--   - A implementacao existente usa restricao PostgreSQL com GiST.
+
+-- TABELA: public.customers
+--
+-- Colunas:
+--   id          uuid primary key
+--   name        text
+--   phone       text unique
+--   email       text nullable
+--   created_at  timestamptz
+--   updated_at  timestamptz
+--
+-- Regras conhecidas:
+--   - phone possui indice/constraint UNIQUE.
+--   - Nao ha leitura publica irrestrita, conforme RLS existente.
+
+-- TABELA: public.appointments
+--
+-- Colunas:
+--   id           uuid primary key
+--   public_code  text unique
+--   barber_id    uuid foreign key -> public.barbers(id)
+--   customer_id  uuid foreign key -> public.customers(id)
+--   starts_at    timestamptz
+--   ends_at      timestamptz
+--   status       text
+--   total_cents  integer
+--   notes        text nullable
+--   created_at   timestamptz
+--   updated_at   timestamptz
+--
+-- Regras conhecidas:
+--   - public_code possui indice/constraint UNIQUE.
+--   - Nao ha leitura publica irrestrita, conforme RLS existente.
+--   - Existe EXCLUDE CONSTRAINT PostgreSQL usando GiST para impedir
+--     sobreposicao de horario para o mesmo barbeiro nos status
+--     'confirmed' e 'checked_in'.
+
+-- TABELA: public.appointment_items
+--
+-- Colunas:
+--   id                uuid primary key
+--   appointment_id    uuid foreign key -> public.appointments(id)
+--   service_id        uuid nullable foreign key -> public.services(id)
+--   service_name      text
+--   price_cents       integer
+--   duration_minutes  integer
+--   display_order     integer
+--
+-- Uso:
+--   Armazena o snapshot de cada servico no momento do agendamento.
+--
+-- Regras conhecidas:
+--   - Nao ha leitura publica irrestrita, conforme RLS existente.
+
+-- TABELA: public.admin_profiles
+--
+-- Colunas:
+--   user_id     uuid primary key foreign key -> auth.users(id)
+--   full_name   text nullable
+--   role        text -- valores permitidos: 'owner' ou 'admin'
+--   active      boolean
+--   created_at  timestamptz
+--   updated_at  timestamptz
+--
+-- Uso:
+--   Vincula usuarios autenticados a papeis administrativos.
+
+-- SEGURANCA E RLS EXISTENTES
+--
+-- - RLS esta habilitado nas tabelas listadas.
+-- - A funcao existente private.is_admin() e usada pelas politicas administrativas.
+-- - Barbeiros ativos e servicos ativos possuem leitura publica.
+-- - Clientes, agendamentos e itens de agendamento nao possuem leitura publica
+--   irrestrita.
+-- - Administradores autenticados sao validados por public.admin_profiles.
+--
+-- NOTA PARA MIGRATIONS FUTURAS
+--
+-- - Nao recriar nem apagar as tabelas descritas neste arquivo.
+-- - Nao executar DROP, TRUNCATE, CREATE OR REPLACE destrutivo ou reset contra
+--   producao como parte da migracao deste projeto.
+-- - Se uma mudanca de banco for necessaria, adicionar uma nova migration
+--   incremental, com precondicoes e preservacao dos dados existentes.

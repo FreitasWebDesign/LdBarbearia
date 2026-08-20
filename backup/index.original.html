@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LD Barbearia</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* FUNDO COM IMAGEM */
+body{
+  font-family:'Poppins',sans-serif;
+  background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)),
+  url('https://i.postimg.cc/VvQyTWZV/ld-barbearia.png') center/cover fixed;
+  color:#fff;
+}
+
+header{
+  padding:15px;
+  text-align:center;
+  font-weight:600;
+  background:rgba(0,0,0,0.8);
+  backdrop-filter: blur(10px);
+  border-bottom:1px solid #222;
+  font-size:24px;
+  letter-spacing:2px;
+  position:relative;
+}
+
+/* BOTÃO FINANCEIRO */
+#financeiroBtn{
+  position:absolute;
+  top:10px;
+  left:10px;
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  border:none;
+  background:linear-gradient(45deg,#25D366,#1ebe5d);
+  color:#fff;
+  font-size:22px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+#financeiroBtn:hover{
+  transform:scale(1.1) rotate(-10deg);
+  box-shadow:0 0 15px #25D366;
+}
+
+.banner{display:none}
+
+.section{
+  padding:40px 20px;
+  text-align:center;
+}
+
+h2{
+  margin-bottom:20px;
+  font-size:24px;
+}
+
+.services{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:12px;
+}
+
+.service{
+  background:rgba(20,20,20,0.9);
+  padding:12px;
+  border-radius:12px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.service:hover{
+  background:#25D366;
+  color:#000;
+  transform:scale(1.08);
+}
+
+.service.active{
+  background:#25D366;
+  color:#000;
+}
+
+.total{
+  margin-top:20px;
+  font-size:24px;
+  font-weight:bold;
+}
+
+.btn{
+  display:inline-block;
+  margin-top:20px;
+  padding:15px 30px;
+  background:linear-gradient(45deg,#25D366,#1ebe5d);
+  color:#fff;
+  text-decoration:none;
+  border-radius:40px;
+  font-weight:bold;
+  transition:.3s;
+}
+
+.btn:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 20px #25D366;
+}
+
+.gallery{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:15px;
+}
+
+.gallery img{
+  width:220px;
+  border-radius:12px;
+  transition:.4s;
+  box-shadow:0 0 15px rgba(0,0,0,0.7);
+}
+
+.gallery img:hover{
+  transform:scale(1.1) rotate(1deg);
+}
+
+footer{
+  padding:20px;
+  text-align:center;
+  color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+💈 LD BARBEARIA
+<button id="financeiroBtn">💈</button>
+</header>
+
+<div class="section">
+<h2>Escolha seus serviços</h2>
+
+<div class="services" id="services">
+  <div class="service" data-name="Corte Degradê Navalhado" data-price="30">Degradê Navalhado - R$30</div>
+  <div class="service" data-name="Corte Degradê Máquina" data-price="30">Degradê Máquina - R$30</div>
+  <div class="service" data-name="Corte Social" data-price="30">Corte Social - R$30</div>
+  <div class="service" data-name="Barba" data-price="25">Barba - R$25</div>
+  <div class="service" data-name="Sobrancelha" data-price="10">Sobrancelha - R$10</div>
+  <div class="service" data-name="Pezinho" data-price="15">Pezinho - R$15</div>
+  <div class="service" data-name="Bigode e Cavanhaque" data-price="15">Bigode/Cavanhaque - R$15</div>
+  <div class="service" data-name="Raspado na Navalha" data-price="30">Raspado Navalha - R$30</div>
+  <div class="service" data-name="Pigmentação" data-price="50">Pigmentação - R$50</div>
+  <div class="service" data-name="Barba Pigmentada" data-price="35">Barba Pigmentada - R$35</div>
+  <div class="service" data-name="Relaxamento" data-price="50">Relaxamento - R$50</div>
+  <div class="service" data-name="Luzes" data-price="130">Luzes - R$130</div>
+</div>
+
+<div class="total" id="total">Total: R$ 0</div>
+
+<div id="etapaDia" style="display:none; margin-top:20px;">
+  <h3>Escolha o dia</h3>
+  <div class="services">
+    <div class="service dia">Segunda</div>
+    <div class="service dia">Terça</div>
+    <div class="service dia">Quarta</div>
+    <div class="service dia">Quinta</div>
+    <div class="service dia">Sexta</div>
+    <div class="service dia">Sábado</div>
+  </div>
+</div>
+
+<div id="etapaHora" style="display:none; margin-top:20px;">
+  <h3>Escolha o horário</h3>
+  <div class="services">
+    <div class="service hora">09:00</div>
+    <div class="service hora">10:00</div>
+    <div class="service hora">11:00</div>
+    <div class="service hora">14:00</div>
+    <div class="service hora">15:00</div>
+    <div class="service hora">16:00</div>
+    <div class="service hora">17:00</div>
+    <div class="service hora">18:00</div>
+    <div class="service hora">19:00</div>
+  </div>
+</div>
+
+<a class="btn" id="whatsappBtn" target="_blank">Agendar no WhatsApp</a>
+</div>
+
+<div class="section">
+<h2>🔥 Cortes Realizados</h2>
+<div class="gallery">
+  <img src="https://i.postimg.cc/0QnhN1Vw/corte1.webp">
+  <img src="https://i.postimg.cc/Mpw41GgM/corte2.webp">
+  <img src="https://i.postimg.cc/sxRPbMYB/corte3-(1).webp">
+  <img src="https://i.postimg.cc/pXKV2pDN/corte4.png">
+  <img src="https://i.postimg.cc/Xv142F0y/corte5.png">
+  <img src="https://i.postimg.cc/HxfHmgnk/corte6.png">
+</div>
+</div>
+
+<footer>
+© 2026 LD Barbearia
+</footer>
+
+<script>
+// BOTÃO FINANCEIRO REDIRECIONA
+document.getElementById("financeiroBtn").addEventListener("click", ()=>{
+  window.open("https://freitaswebdesign.github.io/LDBarbearia-Financeiro/", "_blank");
+});
+
+// RESTO DO SISTEMA (SEM ALTERAR)
+const services = document.querySelectorAll('.service');
+const totalEl = document.getElementById('total');
+const btn = document.getElementById('whatsappBtn');
+
+const etapaDia = document.getElementById('etapaDia');
+const etapaHora = document.getElementById('etapaHora');
+
+let selected = [];
+let diaSelecionado = '';
+let horaSelecionada = '';
+
+services.forEach(s => {
+  if(!s.classList.contains('dia') && !s.classList.contains('hora')){
+    s.addEventListener('click', () => {
+      s.classList.toggle('active');
+
+      const name = s.dataset.name;
+      const price = parseInt(s.dataset.price);
+
+      if(s.classList.contains('active')){
+        selected.push({name, price});
+      } else {
+        selected = selected.filter(item => item.name !== name);
+      }
+
+      etapaDia.style.display = 'block';
+      update();
+    });
+  }
+});
+
+document.querySelectorAll('.dia').forEach(d => {
+  d.addEventListener('click', () => {
+    document.querySelectorAll('.dia').forEach(btn => btn.classList.remove('active'));
+    d.classList.add('active');
+
+    diaSelecionado = d.innerText;
+    etapaHora.style.display = 'block';
+    update();
+  });
+});
+
+document.querySelectorAll('.hora').forEach(h => {
+  h.addEventListener('click', () => {
+    document.querySelectorAll('.hora').forEach(btn => btn.classList.remove('active'));
+    h.classList.add('active');
+
+    horaSelecionada = h.innerText;
+    update();
+  });
+});
+
+function update(){
+  let total = 0;
+  let names = [];
+
+  selected.forEach(item => {
+    total += item.price;
+    names.push(item.name);
+  });
+
+  totalEl.innerText = 'Total: R$ ' + total;
+
+  let message = '';
+
+  if(diaSelecionado && horaSelecionada){
+    message = `Olá! Gostaria de agendar um horário para ${names.join(' + ')} no dia ${diaSelecionado} às ${horaSelecionada}. Ainda está disponível?`;
+  } else if(names.length > 0){
+    message = `Olá! Gostaria de agendar um horário para ${names.join(' + ')}.`;
+  } else {
+    message = 'Olá! Gostaria de agendar um horário.';
+  }
+
+  btn.href = `https://wa.me/5517991544075?text=${encodeURIComponent(message)}`;
+}
+</script>
+
+</body>
+</html>

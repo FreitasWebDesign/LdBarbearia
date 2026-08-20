@@ -1,0 +1,47 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:wght@600;700&display=swap");
+
+:root {
+  --ld-canvas: #f7f4ee;
+  --ld-paper: #fffdfa;
+  --ld-ink: #1f252b;
+  --ld-muted: #69737c;
+  --ld-line: #ded9d0;
+  --ld-navy: #17324d;
+  --ld-navy-deep: #10263b;
+  --ld-red: #a32035;
+  --ld-red-deep: #761b2b;
+  --ld-success: #2f7d5b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--ld-canvas);
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: var(--ld-canvas);
+  color: var(--ld-ink);
+  font-family: "DM Sans", "Poppins", Arial, sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--ld-red);
+  color: #fff;
+}
